@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نَشْر بلس | إدارة والنشر في الجروبات</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brandDark: '#0f172a',
+                        brandBlue: '#1877F2',
+                        brandIndigo: '#4f46e5',
+                        vodafoneRed: '#E60000',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f1f5f9;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 10px;
+        }
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #1877F2;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -6px;
+            box-shadow: 0 2px 6px rgba(24, 119, 242, 0.45);
+            border: 3px solid #ffffff;
+        }
+        .pulse-dot {
+            animation: pulseRing 1.5s infinite;
+        }
+        @keyframes pulseRing {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.15); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي -->
+    <header class="bg-brandDark text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brandBlue to-cyan-400 flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-paper-plane text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-xl leading-none">نَشْر <span class="text-cyan-400">بلس</span></h1>
+                    <p class="text-[11px] text-slate-400 font-medium mt-0.5">إدارة والنشر التلقائي الآمن في الجروبات</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="hidden xl:flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-full border border-slate-700 text-xs">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+                    <span class="text-slate-200 font-semibold">حماية الحساب: نشطة</span>
+                </div>
+
+                <!-- زر الباقات والترقية (فودافون كاش) -->
+                <button type="button" id="openPricingBtn" class="flex items-center gap-1.5 bg-gradient-to-l from-vodafoneRed to-rose-600 hover:from-red-700 hover:to-rose-700 text-white text-xs sm:text-sm font-bold px-3 py-2 rounded-xl transition shadow-md cursor-pointer">
+                    <i class="fa-solid fa-crown text-amber-300"></i>
+                    <span class="hidden sm:inline">الباقات والترقية</span>
+                </button>
+
+                <!-- زر تسجيل الدخول بحساب جوجل (يظهر قبل تسجيل الدخول) -->
+                <button type="button" id="googleSignInHeaderBtn" class="flex items-center gap-2 bg-white hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold px-3 py-2 rounded-xl transition shadow-md cursor-pointer">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 48 48">
+                        <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
+                        <path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
+                        <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
+                        <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+                    </svg>
+                    <span class="hidden md:inline">دخول بجوجل</span>
+                </button>
+
+                <!-- بيانات المستخدم بعد تسجيل الدخول -->
+                <div id="userProfileBar" class="hidden items-center gap-2 bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-1">
+                    <img id="userAvatarImg" src="https://placehold.co/40x40/4f46e5/FFFFFF?text=U" alt="صورة المستخدم" class="w-7 h-7 rounded-full object-cover border border-indigo-400">
+                    <div class="hidden sm:block leading-tight">
+                        <p id="userNameLabel" class="text-xs font-bold text-white max-w-[110px] truncate">المستخدم</p>
+                        <span id="userPlanBadge" class="text-[10px] font-bold text-cyan-400">الباقة المجانية</span>
+                    </div>
+                    <button type="button" id="signOutBtn" title="تسجيل الخروج" class="text-slate-400 hover:text-rose-400 p-1 cursor-pointer">
+                        <i class="fa-solid fa-right-from-bracket text-xs"></i>
+                    </button>
+                </div>
+
+                <button type="button" id="headerAddGroupBtn" class="flex items-center gap-2 bg-brandBlue hover:bg-blue-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition shadow-md cursor-pointer">
+                    <i class="fa-solid fa-plus"></i>
+                    <span class="hidden sm:inline">إضافة جروب</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 space-y-6">
+
+        <!-- 1. إحصائيات لوحة التحكم -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 text-brandBlue flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-users-rectangle"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500">الجروبات المتصلة</p>
+                    <h3 id="statConnected" class="text-2xl font-extrabold text-slate-900">0</h3>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-indigo-50 text-brandIndigo flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-square-check"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500">الجروبات المحددة للنشر</p>
+                    <h3 id="statSelected" class="text-2xl font-extrabold text-brandIndigo">0</h3>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500">حالة الأمان (Anti-Ban)</p>
+                    <h3 id="statSafety" class="text-xl font-extrabold text-emerald-600">ممتاز (آمن جداً)</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- الشبكة الرئيسية -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- العمود الأيمن: المحرر الموحد + الأمان -->
+            <div class="lg:col-span-7 space-y-6">
+
+                <!-- محرر المنشور الموحد -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-pen-to-square text-brandBlue"></i>
+                            <h2 class="font-bold text-slate-800 text-base">محرر المنشور الموحد</h2>
+                        </div>
+                        <span id="charCount" class="text-xs font-bold text-slate-500 bg-white px-2.5 py-1 rounded-lg border border-slate-200">0 حرف</span>
+                    </div>
+
+                    <div class="p-5 space-y-4">
+                        <textarea id="postContent" rows="5" placeholder="اكتب رسالتك أو إعلانك هنا..."
+                            class="w-full rounded-xl border border-slate-300 focus:border-brandBlue focus:ring-4 focus:ring-blue-100 p-4 text-sm sm:text-base text-slate-800 leading-relaxed resize-y outline-none transition">عرض خاص لفترة محدودة! 🔥
+احصل على أفضل خدمة بأسرع وقت وسعر تنافسي مع دعم فني متواصل.
+للطلب والاستفسار تواصل معنا عبر الرسائل أو اترك تعليقاً الآن ✅</textarea>
+
+                        <!-- شريط الإيموجي السريع -->
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="text-xs font-semibold text-slate-400 ml-1">إيموجي:</span>
+                            <button type="button" class="emoji-btn w-8 h-8 rounded-lg hover:bg-slate-100 text-lg cursor-pointer" data-emoji="🔥">🔥</button>
+                            <button type="button" class="emoji-btn w-8 h-8 rounded-lg hover:bg-slate-100 text-lg cursor-pointer" data-emoji="🚀">🚀</button>
+                            <button type="button" class="emoji-btn w-8 h-8 rounded-lg hover:bg-slate-100 text-lg cursor-pointer" data-emoji="✅">✅</button>
+                            <button type="button" class="emoji-btn w-8 h-8 rounded-lg hover:bg-slate-100 text-lg cursor-pointer" data-emoji="💰">💰</button>
+                            <button type="button" class="emoji-btn w-8 h-8 rounded-lg hover:bg-slate-100 text-lg cursor-pointer" data-emoji="📢">📢</button>
+                            <button type="button" class="emoji-btn w-8 h-8 rounded-lg hover:bg-slate-100 text-lg cursor-pointer" data-emoji="👇">👇</button>
+                            <button type="button" class="emoji-btn w-8 h-8 rounded-lg hover:bg-slate-100 text-lg cursor-pointer" data-emoji="✨">✨</button>
+                        </div>
+
+                        <!-- معاينة الصورة المرفقة -->
+                        <div id="imagePreviewContainer" class="hidden relative rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+                            <img id="imagePreview" src="" alt="معاينة الصورة" class="max-h-56 w-full object-cover">
+                            <button type="button" id="removeImageBtn" class="absolute top-2 left-2 bg-rose-600 hover:bg-rose-700 text-white w-8 h-8 rounded-full flex items-center justify-center shadow-md cursor-pointer">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+
+                        <!-- أزرار الإجراءات -->
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">
+                                    <i class="fa-regular fa-image text-brandBlue"></i>
+                                    <span>إرفاق صورة</span>
+                                    <input type="file" id="imageInput" accept="image/*" class="hidden">
+                                </label>
+                                <button type="button" id="clearEditorBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                    <span>مسح</span>
+                                </button>
+                            </div>
+
+                            <button type="button" id="aiSpinBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-l from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-bold shadow-md transition cursor-pointer">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <span>إعادة الصياغة بالذكاء الاصطناعي</span>
+                            </button>
+                        </div>
+
+                        <!-- صندوق النسخ المولدة بالذكاء الاصطناعي -->
+                        <div id="aiVariantsBox" class="hidden rounded-xl bg-indigo-50 border border-indigo-200 p-4 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold text-indigo-800">تم توليد 3 نسخ مختلفة مع هاشتاجات لتفادي الحظر:</span>
+                                <button type="button" id="hideAiBoxBtn" class="text-indigo-500 hover:text-indigo-800 text-xs font-bold cursor-pointer">إخفاء</button>
+                            </div>
+                            <div id="aiVariantsList" class="space-y-2 text-xs text-slate-700"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- إعدادات الأمان والتأخير الزمني -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-emerald-600 text-lg"></i>
+                            <h2 class="font-bold text-slate-800 text-base">إعدادات الأمان والفاصل الزمني الذكي</h2>
+                        </div>
+                        <span id="safetyBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">آمن جداً</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="font-bold text-slate-700">الفاصل الزمني بين كل جروب والتاني</span>
+                            <span id="delayValueLabel" class="font-extrabold text-brandBlue bg-blue-50 px-3 py-1 rounded-lg">60 ثانية</span>
+                        </div>
+                        <input type="range" id="delaySlider" min="10" max="300" step="5" value="60">
+                        <div class="flex justify-between text-[11px] font-semibold text-slate-400">
+                            <span>10 ث (سريع)</span>
+                            <span>120 ث (متوازن)</span>
+                            <span>300 ث (أقصى أمان)</span>
+                        </div>
+                    </div>
+
+                    <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-bolt text-amber-500"></i>
+                            <div>
+                                <p class="text-sm font-bold text-slate-800">وضع التجربة السريعة (3 ثوانٍ)</p>
+                                <p class="text-xs text-slate-500">يجعل الانتظار 3 ثوانٍ فقط بين الجروبات لتجربة المحاكاة بسرعة</p>
+                            </div>
+                        </div>
+                        <input type="checkbox" id="fastDemoMode" checked class="w-5 h-5 accent-brandBlue rounded cursor-pointer">
+                    </label>
+
+                    <!-- أزرار تشغيل وإيقاف المحاكاة -->
+                    <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                        <button type="button" id="startPublishBtn" class="flex-1 bg-gradient-to-l from-brandBlue to-blue-600 hover:from-blue-700 hover:to-blue-800 text-white font-extrabold text-base py-3.5 px-6 rounded-xl shadow-lg flex items-center justify-center gap-2 transition cursor-pointer">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span id="startBtnText">ابدأ النشر الآن في (0) جروبات</span>
+                        </button>
+                        <button type="button" id="stopPublishBtn" class="hidden bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm py-3.5 px-5 rounded-xl shadow flex items-center justify-center gap-2 transition cursor-pointer">
+                            <i class="fa-solid fa-stop"></i>
+                            <span>إيقاف مؤقت / إلغاء</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- العمود الأيسر: قائمة الجروبات + الإضافة السريعة + السجل الحي -->
+            <div class="lg:col-span-5 space-y-6">
+
+                <!-- قسم إدارة الجروبات -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-layer-group text-brandBlue"></i>
+                            <h2 class="font-bold text-slate-800 text-base">الجروبات والمنصات</h2>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="openAddGroupModalBtn" class="inline-flex items-center gap-1.5 bg-brandBlue hover:bg-blue-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm transition cursor-pointer">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>+ إضافة جروب</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- نموذج إضافة سريعة داخل القسم (قابل للطي) -->
+                    <div class="px-4 py-3 bg-blue-50/60 border-b border-blue-100">
+                        <button type="button" id="toggleInlineFormBtn" class="w-full flex items-center justify-between text-xs font-bold text-brandBlue cursor-pointer">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-plus"></i> إضافة سريعة لجروب جديد هنا</span>
+                            <i id="inlineFormChevron" class="fa-solid fa-chevron-down transition-transform"></i>
+                        </button>
+
+                        <form id="inlineAddGroupForm" class="hidden mt-3 space-y-2.5">
+                            <input type="text" id="inlineGroupName" required placeholder="اسم الجروب (مطلوب)" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold outline-none focus:border-brandBlue">
+                            <div class="grid grid-cols-2 gap-2">
+                                <select id="inlineGroupPlatform" class="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold outline-none focus:border-brandBlue">
+                                    <option value="facebook">فيسبوك</option>
+                                    <option value="telegram">تليجرام</option>
+                                    <option value="whatsapp">واتساب</option>
+                                    <option value="linkedin">لينكدإن</option>
+                                </select>
+                                <input type="text" id="inlineGroupMembers" placeholder="عدد الأعضاء / التصنيف" class="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold outline-none focus:border-brandBlue">
+                            </div>
+                            <input type="text" id="inlineGroupUrl" placeholder="رابط الجروب (اختياري) https://..." dir="ltr" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold outline-none focus:border-brandBlue text-left">
+                            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2 rounded-lg transition cursor-pointer">
+                                <i class="fa-solid fa-check ml-1"></i> حفظ وإضافة الجروب
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- فلتر المنصات + تحديد الكل -->
+                    <div class="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100">
+                        <div class="flex items-center gap-1 overflow-x-auto">
+                            <button type="button" class="plat-filter px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-white cursor-pointer" data-plat="all">الكل</button>
+                            <button type="button" class="plat-filter px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-blue-50 cursor-pointer" data-plat="facebook">فيسبوك</button>
+                            <button type="button" class="plat-filter px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-sky-50 cursor-pointer" data-plat="telegram">تليجرام</button>
+                            <button type="button" class="plat-filter px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-emerald-50 cursor-pointer" data-plat="whatsapp">واتساب</button>
+                            <button type="button" class="plat-filter px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-blue-50 cursor-pointer" data-plat="linkedin">لينكدإن</button>
+                        </div>
+                        <div class="flex items-center gap-2 text-[11px] font-bold shrink-0">
+                            <button type="button" id="selectAllBtn" class="text-brandBlue hover:underline cursor-pointer">تحديد الكل</button>
+                            <span class="text-slate-300">|</span>
+                            <button type="button" id="deselectAllBtn" class="text-slate-500 hover:underline cursor-pointer">إلغاء التحديد</button>
+                        </div>
+                    </div>
+
+                    <!-- قائمة الجروبات -->
+                    <div id="groupsListContainer" class="p-4 space-y-2.5 max-h-[380px] overflow-y-auto"></div>
+                </div>
+
+                <!-- سجل النشر والمحاكاة الحية -->
+                <div class="bg-brandDark text-white rounded-2xl shadow-lg border border-slate-700 overflow-hidden">
+                    <div class="px-5 py-3.5 border-b border-slate-700 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span id="liveIndicator" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                            <h2 class="font-bold text-sm">المحاكاة الحية وسجل النشر</h2>
+                        </div>
+                        <span id="progressPercent" class="text-xs font-extrabold text-cyan-400">0%</span>
+                    </div>
+
+                    <div class="p-4 space-y-3">
+                        <div class="space-y-1.5">
+                            <p id="progressStatusText" class="text-xs font-semibold text-slate-300">جاهز لبدء النشر...</p>
+                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div id="progressBar" class="h-full bg-gradient-to-l from-cyan-400 to-brandBlue rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div id="countdownBox" class="hidden bg-slate-800 border border-slate-700 rounded-xl p-2.5 flex items-center justify-between text-xs">
+                            <span class="text-slate-200"><i class="fa-solid fa-hourglass-half text-amber-400 ml-1"></i>انتظار فاصل الأمان قبل الجروب التالي...</span>
+                            <span id="countdownTimer" class="font-extrabold text-amber-400">00 ث</span>
+                        </div>
+
+                        <div id="liveLogContainer" class="bg-slate-950/70 rounded-xl p-3 h-48 overflow-y-auto space-y-2 text-xs border border-slate-800">
+                            <div class="text-slate-500 text-center py-8">اضغط "ابدأ النشر الآن" لمشاهدة السجل الحي</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- نافذة إضافة جروب (فردي + جماعي) -->
+    <div id="addGroupModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 bg-brandDark text-white flex items-center justify-between">
+                <h3 class="font-bold text-base flex items-center gap-2">
+                    <i class="fa-solid fa-circle-plus text-cyan-400"></i>
+                    <span>إضافة جروبات جديدة</span>
+                </h3>
+                <button type="button" id="closeAddGroupModalBtn" class="text-slate-400 hover:text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- التبويبات: فردي / جماعي -->
+            <div class="flex border-b border-slate-200 bg-slate-50">
+                <button type="button" id="tabSingleBtn" class="flex-1 py-3 text-xs sm:text-sm font-bold text-brandBlue border-b-2 border-brandBlue bg-white cursor-pointer">
+                    إضافة جروب واحد
+                </button>
+                <button type="button" id="tabBulkBtn" class="flex-1 py-3 text-xs sm:text-sm font-bold text-slate-500 hover:text-slate-700 cursor-pointer">
+                    إضافة مجموعة دفعة واحدة (Bulk)
+                </button>
+            </div>
+
+            <!-- نموذج إضافة جروب واحد -->
+            <form id="modalSingleForm" class="p-5 space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">اسم الجروب <span class="text-rose-500">*</span></label>
+                        <input type="text" id="modalGroupName" required placeholder="مثال: بيع وشراء السيارات" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold outline-none focus:border-brandBlue">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">المنصة</label>
+                        <select id="modalGroupPlatform" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold outline-none focus:border-brandBlue">
+                            <option value="facebook">فيسبوك (Facebook)</option>
+                            <option value="telegram">تليجرام (Telegram)</option>
+                            <option value="whatsapp">واتساب (WhatsApp)</option>
+                            <option value="linkedin">لينكدإن (LinkedIn)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">رابط الجروب (اختياري)</label>
+                    <input type="text" id="modalGroupUrl" dir="ltr" placeholder="https://www.facebook.com/groups/..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold outline-none focus:border-brandBlue text-left">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">رابط الصورة (اختياري)</label>
+                        <input type="text" id="modalGroupImage" dir="ltr" placeholder="https://..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold outline-none focus:border-brandBlue text-left">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">عدد الأعضاء أو التصنيف (اختياري)</label>
+                        <input type="text" id="modalGroupMembers" placeholder="مثال: 50K عضو • عقارات" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold outline-none focus:border-brandBlue">
+                    </div>
+                </div>
+
+                <div class="pt-2 flex items-center gap-2">
+                    <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-2.5 rounded-xl transition cursor-pointer">
+                        <i class="fa-solid fa-check ml-1"></i> حفظ وإضافة الجروب
+                    </button>
+                    <button type="button" id="cancelSingleBtn" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm cursor-pointer">إلغاء</button>
+                </div>
+            </form>
+
+            <!-- نموذج الإضافة الجماعية -->
+            <form id="modalBulkForm" class="hidden p-5 space-y-3.5">
+                <div class="text-xs text-slate-600 bg-blue-50 border border-blue-100 rounded-xl p-3 leading-relaxed">
+                    ألصق كل جروب في سطر مستقل بالصيغة التالية:<br>
+                    <strong class="text-brandBlue font-mono">اسم الجروب | رابط الجروب</strong><br>
+                    (الرابط اختياري، ويمكنك أيضاً كتابة اسم الجروب فقط)
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">المنصة الافتراضية لهذه المجموعة</label>
+                    <select id="bulkGroupPlatform" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold outline-none focus:border-brandBlue">
+                        <option value="facebook">فيسبوك (Facebook)</option>
+                        <option value="telegram">تليجرام (Telegram)</option>
+                        <option value="whatsapp">واتساب (WhatsApp)</option>
+                        <option value="linkedin">لينكدإن (LinkedIn)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">قائمة الجروبات</label>
+                    <textarea id="bulkGroupsInput" rows="5" required placeholder="جروب عقارات التجمع | https://facebook.com/groups/example1
+جروب بيع وشراء مصر | https://facebook.com/groups/example2
+جروب تسويق إلكتروني" class="w-full rounded-xl border border-slate-300 p-3 text-xs sm:text-sm font-medium outline-none focus:border-brandBlue"></textarea>
+                </div>
+
+                <div class="pt-1 flex items-center gap-2">
+                    <button type="submit" class="flex-1 bg-brandBlue hover:bg-blue-700 text-white font-bold text-sm py-2.5 rounded-xl transition cursor-pointer">
+                        <i class="fa-solid fa-layer-group ml-1"></i> إضافة جميع الجروبات دفعة واحدة
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- رسالة Toast للإشعارات -->
+    <div id="toastBox" class="fixed bottom-5 left-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 items-center gap-2.5 text-sm font-bold">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toastMessage">تم بنجاح</span>
+    </div>
+
+    <!-- نافذة الباقات والترقية (Pricing Modal) -->
+    <div id="pricingModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-4xl w-full shadow-2xl overflow-hidden my-auto">
+            <div class="px-6 py-5 bg-gradient-to-l from-brandDark via-indigo-950 to-brandIndigo text-white flex items-center justify-between">
+                <div>
+                    <h3 class="font-extrabold text-xl flex items-center gap-2">
+                        <i class="fa-solid fa-crown text-amber-400"></i>
+                        <span>باقات نَشْر بلس — الدفع عبر فودافون كاش</span>
+                    </h3>
+                    <p class="text-xs text-slate-300 mt-1">اختر الباقة المناسبة لك وفعّل حسابك فوراً عبر فودافون كاش</p>
+                </div>
+                <button type="button" id="closePricingModalBtn" class="text-slate-300 hover:text-white p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-2xl"></i>
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- الباقة المجانية -->
+                <div class="rounded-2xl border border-slate-200 p-4 flex flex-col justify-between bg-slate-50">
+                    <div>
+                        <span class="text-xs font-extrabold text-slate-500">مجانية</span>
+                        <h4 class="font-extrabold text-lg text-slate-900 mt-1">Free</h4>
+                        <div class="mt-2 mb-4">
+                            <span class="text-2xl font-extrabold text-slate-900">0</span>
+                            <span class="text-xs font-bold text-slate-500">جنيه / شهر</span>
+                        </div>
+                        <ul class="space-y-2 text-xs text-slate-600 font-semibold">
+                            <li><i class="fa-solid fa-check text-emerald-500 ml-1.5"></i>ربط حتى 10 جروبات</li>
+                            <li><i class="fa-solid fa-check text-emerald-500 ml-1.5"></i>نشر يدوي ومحاكاة أساسية</li>
+                            <li><i class="fa-solid fa-check text-emerald-500 ml-1.5"></i>فاصل زمني قياسي</li>
+                        </ul>
+                    </div>
+                    <button type="button" disabled class="mt-5 w-full py-2 rounded-xl bg-slate-200 text-slate-500 text-xs font-bold">الباقة الحالية</button>
+                </div>
+
+                <!-- الباقة الأساسية Starter -->
+                <div class="rounded-2xl border border-blue-200 p-4 flex flex-col justify-between bg-white shadow-sm">
+                    <div>
+                        <span class="text-xs font-extrabold text-blue-600">للمبتدئين</span>
+                        <h4 class="font-extrabold text-lg text-slate-900 mt-1">Starter</h4>
+                        <div class="mt-2 mb-4">
+                            <span class="text-2xl font-extrabold text-blue-600">150</span>
+                            <span class="text-xs font-bold text-slate-500">جنيه / شهر</span>
+                        </div>
+                        <ul class="space-y-2 text-xs text-slate-600 font-semibold">
+                            <li><i class="fa-solid fa-check text-emerald-500 ml-1.5"></i>حتى 50 جروب يومياً</li>
+                            <li><i class="fa-solid fa-check text-emerald-500 ml-1.5"></i>نسخ وفتح سريع بدون حدود</li>
+                            <li><i class="fa-solid fa-check text-emerald-500 ml-1.5"></i>دعم فني عبر واتساب</li>
+                        </ul>
+                    </div>
+                    <button type="button" class="select-plan-btn mt-5 w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition cursor-pointer" data-plan="Starter" data-price="150">
+                        ترقية / اشترك الآن
+                    </button>
+                </div>
+
+                <!-- الباقة الاحترافية Pro -->
+                <div class="rounded-2xl border-2 border-indigo-600 p-4 flex flex-col justify-between bg-indigo-50/40 shadow-md relative">
+                    <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-[10px] font-extrabold px-3 py-0.5 rounded-full">الأكثر طلباً 🔥</span>
+                    <div>
+                        <span class="text-xs font-extrabold text-indigo-600">للمسوقين</span>
+                        <h4 class="font-extrabold text-lg text-slate-900 mt-1">Pro</h4>
+                        <div class="mt-2 mb-4">
+                            <span class="text-2xl font-extrabold text-indigo-700">350</span>
+                            <span class="text-xs font-bold text-slate-500">جنيه / شهر</span>
+                        </div>
+                        <ul class="space-y-2 text-xs text-slate-700 font-semibold">
+                            <li><i class="fa-solid fa-check text-emerald-500 ml-1.5"></i>حتى 200 جروب يومياً</li>
+                            <li><i class="fa-solid fa-check text-emerald-500 ml-1.5"></i>إعادة صياغة AI لمنع الحظر</li>
+                            <li><i class="fa-solid fa-check text-emerald-500 ml-1.5"></i>إضافة جماعية (Bulk Add)</li>
+                        </ul>
+                    </div>
+                    <button type="button" class="select-plan-btn mt-5 w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shadow cursor-pointer" data-plan="Pro" data-price="350">
+                        ترقية / اشترك الآن
+                    </button>
+                </div>
+
+                <!-- باقة الوكالات Agency -->
+                <div class="rounded-2xl border border-amber-300 p-4 flex flex-col justify-between bg-amber-50/40 shadow-sm">
+                    <div>
+                        <span class="text-xs font-extrabold text-amber-700">للشركات</span>
+                        <h4 class="font-extrabold text-lg text-slate-900 mt-1">Agency</h4>
+                        <div class="mt-2 mb-4">
+                            <span class="text-2xl font-extrabold text-amber-700">750</span>
+                            <span class="text-xs font-bold text-slate-500">جنيه / شهر</span>
+                        </div>
+                        <ul class="space-y-2 text-xs text-slate-700 font-semibold">
+                            <li><i class="fa-solid fa-check text-emerald-500 ml-1.5"></i>حتى 1000 جروب يومياً</li>
+                            <li><i class="fa-solid fa-check text-emerald-500 ml-1.5"></i>إدارة فرق عمل وموظفين</li>
+                            <li><i class="fa-solid fa-check text-emerald-500 ml-1.5"></i>أولوية قصوى في الدعم</li>
+                        </ul>
+                    </div>
+                    <button type="button" class="select-plan-btn mt-5 w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition cursor-pointer" data-plan="Agency" data-price="750">
+                        ترقية / اشترك الآن
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الدفع عبر فودافون كاش (Vodafone Cash Checkout Modal) -->
+    <div id="vodafoneModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden my-auto">
+            <div class="px-5 py-4 bg-vodafoneRed text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-white text-vodafoneRed flex items-center justify-center font-extrabold text-sm">VF</div>
+                    <div>
+                        <h3 class="font-extrabold text-base">الدفع عبر فودافون كاش</h3>
+                        <p id="vfSelectedPlanText" class="text-[11px] text-red-100 font-semibold">الباقة: Pro — 350 جنيه</p>
+                    </div>
+                </div>
+                <button type="button" id="closeVfModalBtn" class="text-white/80 hover:text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <form id="vodafonePaymentForm" class="p-5 space-y-4">
+                <!-- رقم فودافون كاش مع زر النسخ -->
+                <div class="rounded-2xl bg-red-50 border-2 border-dashed border-red-300 p-4 text-center space-y-2">
+                    <p class="text-xs font-bold text-red-800">حوّل مبلغ الباقة على رقم فودافون كاش التالي:</p>
+                    <div class="flex items-center justify-center gap-2">
+                        <span id="vfNumberDisplay" dir="ltr" class="text-2xl font-extrabold tracking-wider text-vodafoneRed font-mono">01041987177</span>
+                    </div>
+                    <button type="button" id="copyVfNumberBtn" class="inline-flex items-center gap-1.5 bg-vodafoneRed hover:bg-red-700 text-white text-xs font-bold px-4 py-1.5 rounded-xl transition cursor-pointer shadow-sm">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>نسخ الرقم</span>
+                    </button>
+                </div>
+
+                <p class="text-xs text-slate-600 leading-relaxed bg-slate-50 border border-slate-200 rounded-xl p-3">
+                    حوّل مبلغ الباقة على رقم فودافون كاش <strong>01041987177</strong> ثم أدخل رقمك المحوِّل منه ورقم العملية (Reference ID) لتأكيد الترقية.
+                </p>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف المحوِّل منه <span class="text-rose-500">*</span></label>
+                    <input type="tel" id="vfSenderPhone" required dir="ltr" placeholder="010xxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-left outline-none focus:border-vodafoneRed focus:ring-2 focus:ring-red-100">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">رقم العملية / المرجع (Reference ID) <span class="text-rose-500">*</span></label>
+                    <input type="text" id="vfRefId" required dir="ltr" placeholder="مثال: 202612289876" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-left outline-none focus:border-vodafoneRed focus:ring-2 focus:ring-red-100">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات (اختياري)</label>
+                    <input type="text" id="vfNotes" placeholder="أي ملاحظة إضافية لتأكيد التحويل" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold outline-none focus:border-vodafoneRed">
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>تأكيد الدفع وطلب التفعيل</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const STORAGE_KEY = 'nashr_plus_groups_v2';
+            const DEFAULT_AVATAR = 'https://placehold.co/100x100/1877F2/FFFFFF?text=G';
+
+            const platformMeta = {
+                facebook: { label: 'فيسبوك', icon: 'fa-brands fa-facebook', color: 'text-blue-600', bg: 'bg-blue-50', hex: '1877F2' },
+                telegram: { label: 'تليجرام', icon: 'fa-brands fa-telegram', color: 'text-sky-500', bg: 'bg-sky-50', hex: '0EA5E9' },
+                whatsapp: { label: 'واتساب', icon: 'fa-brands fa-whatsapp', color: 'text-emerald-600', bg: 'bg-emerald-50', hex: '16A34A' },
+                linkedin: { label: 'لينكدإن', icon: 'fa-brands fa-linkedin', color: 'text-blue-700', bg: 'bg-blue-50', hex: '1D4ED8' }
+            };
+
+            const defaultGroups = [
+                { id: 101, name: 'جروب التسويق الإلكتروني والتجارة', platform: 'facebook', members: '125K عضو', url: 'https://www.facebook.com/groups/', imageUrl: '', checked: true, isReal: false },
+                { id: 102, name: 'عقارات القاهرة الجديدة والتجمع', platform: 'facebook', members: '89K عضو', url: 'https://www.facebook.com/groups/', imageUrl: '', checked: true, isReal: false },
+                { id: 103, name: 'قناة العروض اليومية', platform: 'telegram', members: '18K مشترك', url: 'https://t.me/', imageUrl: '', checked: false, isReal: false },
+                { id: 104, name: 'جروب عملاء VIP', platform: 'whatsapp', members: '450 عضو', url: '', imageUrl: '', checked: false, isReal: false }
+            ];
+
+            let groups = [];
+            let currentFilter = 'all';
+            let aiVariants = [];
+            let isPublishing = false;
+            let stopRequested = false;
+            let toastTimer = null;
+
+            function getAvatarUrl(name, platform) {
+                const hex = (platformMeta[platform] && platformMeta[platform].hex) || '1877F2';
+                const initial = (name || 'G').trim().charAt(0).toUpperCase();
+                return `https://placehold.co/100x100/${hex}/FFFFFF?text=${encodeURIComponent(initial)}`;
+            }
+
+            function loadGroups() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed) && parsed.length > 0) {
+                            groups = parsed;
+                            return;
+                        }
+                    }
+                } catch (err) {
+                    console.error('Error loading groups:', err);
+                }
+                groups = defaultGroups.map(g => Object.assign({}, g));
+            }
+
+            function saveGroups() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(groups));
+                } catch (err) {
+                    console.error('Error saving groups:', err);
+                }
+            }
+
+            function showToast(message, type) {
+                const box = document.getElementById('toastBox');
+                const icon = document.getElementById('toastIcon');
+                const msg = document.getElementById('toastMessage');
+
+                msg.textContent = message;
+                if (type === 'error') {
+                    icon.className = 'fa-solid fa-circle-exclamation text-rose-400';
+                } else if (type === 'info') {
+                    icon.className = 'fa-solid fa-circle-info text-cyan-400';
+                } else {
+                    icon.className = 'fa-solid fa-circle-check text-emerald-400';
+                }
+
+                box.classList.remove('hidden');
+                box.classList.add('flex');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    box.classList.add('hidden');
+                    box.classList.remove('flex');
+                }, 3200);
+            }
+
+            function copyTextSafely(text) {
+                if (navigator.clipboard && window.isSecureContext) {
+                    return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+                }
+                fallbackCopy(text);
+                return Promise.resolve();
+            }
+
+            function fallbackCopy(text) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                } catch (e) {
+                    console.error('Copy fallback failed', e);
+                }
+                document.body.removeChild(ta);
+            }
+
+            function normalizeUrl(url) {
+                const trimmed = (url || '').trim();
+                if (!trimmed) return '';
+                if (/^https?:\/\//i.test(trimmed)) return trimmed;
+                return 'https://' + trimmed;
+            }
+
+            function updateStats() {
+                const total = groups.length;
+                const selected = groups.filter(g => g.checked).length;
+                document.getElementById('statConnected').textContent = total;
+                document.getElementById('statSelected').textContent = selected;
+                document.getElementById('startBtnText').textContent = `ابدأ النشر الآن في (${selected}) جروبات`;
+            }
+
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function renderGroups() {
+                const container = document.getElementById('groupsListContainer');
+                const filtered = currentFilter === 'all' ? groups : groups.filter(g => g.platform === currentFilter);
+
+                if (filtered.length === 0) {
+                    container.innerHTML = `<div class="text-center py-8 text-xs font-semibold text-slate-400">لا توجد جروبات في هذا القسم. اضغط "+ إضافة جروب" للبدء.</div>`;
+                    updateStats();
+                    return;
+                }
+
+                container.innerHTML = filtered.map(group => {
+                    const meta = platformMeta[group.platform] || platformMeta.facebook;
+                    const fallbackImg = getAvatarUrl(group.name, group.platform);
+                    const imgSrc = group.imageUrl ? group.imageUrl : fallbackImg;
+
+                    return `
+                        <div class="flex items-center justify-between gap-2 p-3 rounded-xl border ${group.checked ? 'border-brandBlue bg-blue-50/40' : 'border-slate-200 bg-white'} transition">
+                            <label class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer">
+                                <input type="checkbox" class="group-check w-4 h-4 accent-brandBlue rounded shrink-0 cursor-pointer" data-id="${group.id}" ${group.checked ? 'checked' : ''}>
+                                <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(group.name)}" onerror="this.onerror=null;this.src='${fallbackImg}';" class="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0 shadow-sm">
+                                <div class="min-w-0">
+                                    <p class="text-sm font-bold text-slate-800 truncate flex items-center gap-1.5">
+                                        <span>${escapeHtml(group.name)}</span>
+                                        ${group.isReal ? '<span class="text-[9px] font-extrabold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded shrink-0">حقيقي</span>' : ''}
+                                    </p>
+                                    <p class="text-[11px] font-semibold text-slate-500 truncate">
+                                        <i class="${meta.icon} ${meta.color} ml-1"></i>${meta.label} • ${escapeHtml(group.members || 'جروب مضاف')}
+                                    </p>
+                                </div>
+                            </label>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" class="copy-open-btn inline-flex items-center gap-1 text-[11px] font-bold bg-blue-50 hover:bg-brandBlue text-brandBlue hover:text-white px-2.5 py-1.5 rounded-lg transition cursor-pointer" data-id="${group.id}" title="نسخ المنشور وفتح الجروب">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    <span class="hidden sm:inline">نسخ وفتح</span>
+                                </button>
+                                <button type="button" class="delete-group-btn w-7 h-7 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition cursor-pointer" data-id="${group.id}" title="حذف الجروب">
+                                    <i class="fa-regular fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                updateStats();
+            }
+
+            function addNewGroup(data) {
+                const newGroup = {
+                    id: Date.now() + Math.floor(Math.random() * 1000),
+                    name: data.name.trim(),
+                    platform: data.platform || 'facebook',
+                    url: normalizeUrl(data.url),
+                    imageUrl: (data.imageUrl || '').trim(),
+                    members: (data.members || '').trim() || 'جروب حقيقي',
+                    checked: true,
+                    isReal: true
+                };
+                groups.unshift(newGroup);
+                saveGroups();
+                renderGroups();
+                showToast('تمت إضافة الجروب بنجاح!');
+            }
+
+            function openModal() {
+                const modal = document.getElementById('addGroupModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            function closeModal() {
+                const modal = document.getElementById('addGroupModal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            function switchModalTab(tab) {
+                const singleBtn = document.getElementById('tabSingleBtn');
+                const bulkBtn = document.getElementById('tabBulkBtn');
+                const singleForm = document.getElementById('modalSingleForm');
+                const bulkForm = document.getElementById('modalBulkForm');
+
+                if (tab === 'single') {
+                    singleBtn.className = 'flex-1 py-3 text-xs sm:text-sm font-bold text-brandBlue border-b-2 border-brandBlue bg-white cursor-pointer';
+                    bulkBtn.className = 'flex-1 py-3 text-xs sm:text-sm font-bold text-slate-500 hover:text-slate-700 cursor-pointer';
+                    singleForm.classList.remove('hidden');
+                    bulkForm.classList.add('hidden');
+                } else {
+                    bulkBtn.className = 'flex-1 py-3 text-xs sm:text-sm font-bold text-brandBlue border-b-2 border-brandBlue bg-white cursor-pointer';
+                    singleBtn.className = 'flex-1 py-3 text-xs sm:text-sm font-bold text-slate-500 hover:text-slate-700 cursor-pointer';
+                    bulkForm.classList.remove('hidden');
+                    singleForm.classList.add('hidden');
+                }
+            }
+
+            function handleCopyAndOpen(groupId) {
+                const group = groups.find(g => g.id === groupId);
+                if (!group) return;
+                const text = document.getElementById('postContent').value.trim();
+                if (!text) {
+                    showToast('اكتب نص المنشور أولاً قبل النسخ!', 'error');
+                    return;
+                }
+                copyTextSafely(text).then(() => {
+                    if (group.url) {
+                        showToast(`تم نسخ المنشور! جاري فتح "${group.name}"`);
+                        window.open(group.url, '_blank', 'noopener,noreferrer');
+                    } else {
+                        showToast(`تم نسخ المنشور! (لا يوجد رابط مضاف لهذا الجروب)`, 'info');
+                    }
+                });
+            }
+
+            function updateCharCount() {
+                const len = document.getElementById('postContent').value.length;
+                document.getElementById('charCount').textContent = `${len} حرف`;
+            }
+
+            function updateSafetyUI(seconds) {
+                const num = parseInt(seconds, 10);
+                document.getElementById('delayValueLabel').textContent = `${num} ثانية`;
+                const badge = document.getElementById('safetyBadge');
+                const stat = document.getElementById('statSafety');
+
+                if (num >= 60) {
+                    badge.textContent = 'آمن جداً';
+                    badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700';
+                    stat.textContent = 'ممتاز (آمن جداً)';
+                    stat.className = 'text-xl font-extrabold text-emerald-600';
+                } else if (num >= 30) {
+                    badge.textContent = 'متوسط الأمان';
+                    badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700';
+                    stat.textContent = 'جيد (متوازن)';
+                    stat.className = 'text-xl font-extrabold text-amber-600';
+                } else {
+                    badge.textContent = 'سريع (حذر)';
+                    badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700';
+                    stat.textContent = 'سريع (انتبه للحظر)';
+                    stat.className = 'text-xl font-extrabold text-rose-600';
+                }
+            }
+
+            function addLog(html, borderClass) {
+                const container = document.getElementById('liveLogContainer');
+                const time = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                const item = document.createElement('div');
+                item.className = `p-2.5 rounded-lg bg-slate-900 border-r-4 ${borderClass || 'border-slate-600'} flex items-start justify-between gap-2`;
+                item.innerHTML = `<div class="text-slate-200 leading-snug">${html}</div><span class="text-[10px] text-slate-500 font-mono shrink-0">${time}</span>`;
+                container.appendChild(item);
+                container.scrollTop = container.scrollHeight;
+            }
+
+            function sleep(ms) {
+                return new Promise(resolve => setTimeout(resolve, ms));
+            }
+
+            async function startSimulation() {
+                if (isPublishing) return;
+                const text = document.getElementById('postContent').value.trim();
+                if (!text) {
+                    showToast('من فضلك اكتب نص المنشور أولاً!', 'error');
+                    return;
+                }
+                const selected = groups.filter(g => g.checked);
+                if (selected.length === 0) {
+                    showToast('اختر جروب واحد على الأقل للنشر فيه!', 'error');
+                    return;
+                }
+
+                isPublishing = true;
+                stopRequested = false;
+
+                const startBtn = document.getElementById('startPublishBtn');
+                const stopBtn = document.getElementById('stopPublishBtn');
+                startBtn.disabled = true;
+                startBtn.classList.add('opacity-60', 'cursor-not-allowed');
+                stopBtn.classList.remove('hidden');
+
+                const logContainer = document.getElementById('liveLogContainer');
+                logContainer.innerHTML = '';
+                document.getElementById('liveIndicator').className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 pulse-dot';
+
+                const progressBar = document.getElementById('progressBar');
+                const progressPercent = document.getElementById('progressPercent');
+                const progressStatus = document.getElementById('progressStatusText');
+                const countdownBox = document.getElementById('countdownBox');
+                const countdownTimer = document.getElementById('countdownTimer');
+
+                const fastMode = document.getElementById('fastDemoMode').checked;
+                const actualDelay = parseInt(document.getElementById('delaySlider').value, 10);
+
+                addLog(`<i class="fa-solid fa-play text-cyan-400 ml-1"></i> بدء حملة النشر في <strong>${selected.length}</strong> جروبات.`, 'border-cyan-400');
+
+                for (let i = 0; i < selected.length; i++) {
+                    if (stopRequested) break;
+                    const g = selected[i];
+                    progressStatus.textContent = `جاري النشر في: ${g.name}...`;
+
+                    const openBtnHtml = `<button type="button" class="log-open-btn mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold bg-brandBlue hover:bg-blue-600 text-white px-2.5 py-1 rounded-md cursor-pointer" data-id="${g.id}"><i class="fa-solid fa-arrow-up-right-from-square"></i>فتح الجروب</button>`;
+                    addLog(`<i class="fa-solid fa-paper-plane text-amber-400 ml-1"></i> تجهيز المنشور لـ <strong>${escapeHtml(g.name)}</strong><br>${openBtnHtml}`, 'border-amber-400');
+
+                    await sleep(900);
+                    if (stopRequested) break;
+
+                    const pct = Math.round(((i + 1) / selected.length) * 100);
+                    progressBar.style.width = `${pct}%`;
+                    progressPercent.textContent = `${pct}%`;
+                    addLog(`<i class="fa-solid fa-circle-check text-emerald-400 ml-1"></i> تم النشر بنجاح في <strong>${escapeHtml(g.name)}</strong>!`, 'border-emerald-500');
+
+                    if (i < selected.length - 1) {
+                        countdownBox.classList.remove('hidden');
+                        const waitSec = fastMode ? 3 : actualDelay;
+                        for (let s = waitSec; s > 0; s--) {
+                            if (stopRequested) break;
+                            countdownTimer.textContent = `${s < 10 ? '0' + s : s} ث`;
+                            progressStatus.textContent = `فاصل أمان (${s} ث) قبل الجروب التالي...`;
+                            await sleep(1000);
+                        }
+                        countdownBox.classList.add('hidden');
+                    }
+                }
+
+                if (stopRequested) {
+                    progressStatus.textContent = 'تم إيقاف الحملة يدوياً.';
+                    addLog(`<i class="fa-solid fa-stop text-rose-400 ml-1"></i> تم إيقاف عملية النشر.`, 'border-rose-500');
+                    showToast('تم إيقاف النشر.', 'info');
+                } else {
+                    progressStatus.textContent = 'اكتملت عملية النشر بنجاح 🎉';
+                    addLog(`<i class="fa-solid fa-flag-checkered text-emerald-400 ml-1"></i> اكتملت الحملة بنجاح!`, 'border-emerald-400');
+                    showToast(`تم النشر في ${selected.length} جروبات!`);
+                }
+
+                document.getElementById('liveIndicator').className = 'w-2.5 h-2.5 rounded-full bg-slate-500';
+                startBtn.disabled = false;
+                startBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+                stopBtn.classList.add('hidden');
+                isPublishing = false;
+            }
+
+            // ربط جميع الأحداث عند تحميل الصفحة
+            document.addEventListener('DOMContentLoaded', () => {
+                loadGroups();
+                renderGroups();
+                updateCharCount();
+                updateSafetyUI(document.getElementById('delaySlider').value);
+
+                // أزرار فتح/غلق المودال
+                document.getElementById('headerAddGroupBtn').addEventListener('click', openModal);
+                document.getElementById('openAddGroupModalBtn').addEventListener('click', openModal);
+                document.getElementById('closeAddGroupModalBtn').addEventListener('click', closeModal);
+                document.getElementById('cancelSingleBtn').addEventListener('click', closeModal);
+                document.getElementById('addGroupModal').addEventListener('click', (e) => {
+                    if (e.target.id === 'addGroupModal') closeModal();
+                });
+
+                // التبديل بين تبويبات المودال
+                document.getElementById('tabSingleBtn').addEventListener('click', () => switchModalTab('single'));
+                document.getElementById('tabBulkBtn').addEventListener('click', () => switchModalTab('bulk'));
+
+                // النموذج الفردي داخل المودال
+                document.getElementById('modalSingleForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('modalGroupName').value.trim();
+                    if (!name) return;
+                    addNewGroup({
+                        name,
+                        platform: document.getElementById('modalGroupPlatform').value,
+                        url: document.getElementById('modalGroupUrl').value,
+                        imageUrl: document.getElementById('modalGroupImage').value,
+                        members: document.getElementById('modalGroupMembers').value
+                    });
+                    e.target.reset();
+                    closeModal();
+                });
+
+                // النموذج الجماعي داخل المودال
+                document.getElementById('modalBulkForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const rawLines = document.getElementById('bulkGroupsInput').value.split('\n');
+                    const plat = document.getElementById('bulkGroupPlatform').value;
+                    let addedCount = 0;
+
+                    rawLines.forEach(line => {
+                        const clean = line.trim();
+                        if (!clean) return;
+                        const parts = clean.split('|');
+                        const name = (parts[0] || '').trim();
+                        const url = (parts[1] || '').trim();
+                        if (!name) return;
+
+                        groups.unshift({
+                            id: Date.now() + Math.floor(Math.random() * 100000) + addedCount,
+                            name,
+                            platform: plat,
+                            url: normalizeUrl(url),
+                            imageUrl: '',
+                            members: 'إضافة جماعية',
+                            checked: true,
+                            isReal: true
+                        });
+                        addedCount++;
+                    });
+
+                    if (addedCount > 0) {
+                        saveGroups();
+                        renderGroups();
+                        showToast(`تمت إضافة ${addedCount} جروبات بنجاح!`);
+                        e.target.reset();
+                        closeModal();
+                    }
+                });
+
+                // النموذج السريع القابل للطي
+                document.getElementById('toggleInlineFormBtn').addEventListener('click', () => {
+                    const form = document.getElementById('inlineAddGroupForm');
+                    const chevron = document.getElementById('inlineFormChevron');
+                    form.classList.toggle('hidden');
+                    chevron.classList.toggle('rotate-180');
+                });
+
+                document.getElementById('inlineAddGroupForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('inlineGroupName').value.trim();
+                    if (!name) return;
+                    addNewGroup({
+                        name,
+                        platform: document.getElementById('inlineGroupPlatform').value,
+                        url: document.getElementById('inlineGroupUrl').value,
+                        members: document.getElementById('inlineGroupMembers').value
+                    });
+                    e.target.reset();
+                });
+
+                // أحداث قائمة الجروبات (Event Delegation)
+                document.getElementById('groupsListContainer').addEventListener('click', (e) => {
+                    const copyBtn = e.target.closest('.copy-open-btn');
+                    if (copyBtn) {
+                        handleCopyAndOpen(Number(copyBtn.dataset.id));
+                        return;
+                    }
+                    const delBtn = e.target.closest('.delete-group-btn');
+                    if (delBtn) {
+                        const id = Number(delBtn.dataset.id);
+                        groups = groups.filter(g => g.id !== id);
+                        saveGroups();
+                        renderGroups();
+                        showToast('تم حذف الجروب من القائمة', 'info');
+                    }
+                });
+
+                document.getElementById('groupsListContainer').addEventListener('change', (e) => {
+                    if (e.target.classList.contains('group-check')) {
+                        const id = Number(e.target.dataset.id);
+                        const g = groups.find(item => item.id === id);
+                        if (g) {
+                            g.checked = e.target.checked;
+                            saveGroups();
+                            renderGroups();
+                        }
+                    }
+                });
+
+                // أزرار فتح الجروب من داخل السجل الحي
+                document.getElementById('liveLogContainer').addEventListener('click', (e) => {
+                    const btn = e.target.closest('.log-open-btn');
+                    if (btn) {
+                        handleCopyAndOpen(Number(btn.dataset.id));
+                    }
+                });
+
+                // الفلاتر وتحديد الكل
+                document.querySelectorAll('.plat-filter').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        currentFilter = btn.dataset.plat;
+                        document.querySelectorAll('.plat-filter').forEach(b => {
+                            b.className = b === btn
+                                ? 'plat-filter px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-white cursor-pointer'
+                                : 'plat-filter px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer';
+                        });
+                        renderGroups();
+                    });
+                });
+
+                document.getElementById('selectAllBtn').addEventListener('click', () => {
+                    groups.forEach(g => {
+                        if (currentFilter === 'all' || g.platform === currentFilter) g.checked = true;
+                    });
+                    saveGroups();
+                    renderGroups();
+                });
+
+                document.getElementById('deselectAllBtn').addEventListener('click', () => {
+                    groups.forEach(g => {
+                        if (currentFilter === 'all' || g.platform === currentFilter) g.checked = false;
+                    });
+                    saveGroups();
+                    renderGroups();
+                });
+
+                // المحرر الموحد
+                document.getElementById('postContent').addEventListener('input', updateCharCount);
+                document.getElementById('clearEditorBtn').addEventListener('click', () => {
+                    document.getElementById('postContent').value = '';
+                    updateCharCount();
+                });
+
+                document.querySelectorAll('.emoji-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const ta = document.getElementById('postContent');
+                        ta.value += btn.dataset.emoji;
+                        ta.focus();
+                        updateCharCount();
+                    });
+                });
+
+                // رفع الصورة ومعاينتها
+                document.getElementById('imageInput').addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        document.getElementById('imagePreview').src = ev.target.result;
+                        document.getElementById('imagePreviewContainer').classList.remove('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                });
+
+                document.getElementById('removeImageBtn').addEventListener('click', () => {
+                    document.getElementById('imageInput').value = '';
+                    document.getElementById('imagePreview').src = '';
+                    document.getElementById('imagePreviewContainer').classList.add('hidden');
+                });
+
+                // إعادة الصياغة بالذكاء الاصطناعي
+                document.getElementById('aiSpinBtn').addEventListener('click', () => {
+                    const original = document.getElementById('postContent').value.trim();
+                    if (!original) {
+                        showToast('اكتب نص المنشور أولاً!', 'error');
+                        return;
+                    }
+                    const intros = ['فرصة لا تُعوّض اليوم! ✨', 'لكل المهتمين والمتابعين 👇', 'عرض حصري لفترة محدودة 🔥'];
+                    const tags = ['#عروض #تسويق #تخفيضات', '#فرصة #خدمات #أعمال', '#حصري #تواصل_الآن #عاجل'];
+
+                    aiVariants = intros.map((intro, idx) => `${intro}\n${original}\n\n${tags[idx]}`);
+                    document.getElementById('aiVariantsList').innerHTML = aiVariants.map((v, i) => `
+                        <div class="bg-white rounded-lg p-2.5 border border-indigo-100 flex items-start justify-between gap-2">
+                            <p class="whitespace-pre-line leading-relaxed"><strong class="text-indigo-700">نسخة ${i + 1}:</strong> ${escapeHtml(v)}</p>
+                            <button type="button" class="apply-ai-btn shrink-0 text-[11px] font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 px-2 py-1 rounded cursor-pointer" data-idx="${i}">استخدام</button>
+                        </div>
+                    `).join('');
+                    document.getElementById('aiVariantsBox').classList.remove('hidden');
+                    showToast('تم توليد 3 نسخ مختلفة لمنع الحظر!');
+                });
+
+                document.getElementById('aiVariantsList').addEventListener('click', (e) => {
+                    const btn = e.target.closest('.apply-ai-btn');
+                    if (!btn) return;
+                    const idx = Number(btn.dataset.idx);
+                    if (aiVariants[idx]) {
+                        document.getElementById('postContent').value = aiVariants[idx];
+                        updateCharCount();
+                        showToast(`تم تطبيق النسخة ${idx + 1}`);
+                    }
+                });
+
+                document.getElementById('hideAiBoxBtn').addEventListener('click', () => {
+                    document.getElementById('aiVariantsBox').classList.add('hidden');
+                });
+
+                // شريط الأمان والمحاكاة
+                document.getElementById('delaySlider').addEventListener('input', (e) => updateSafetyUI(e.target.value));
+                document.getElementById('startPublishBtn').addEventListener('click', startSimulation);
+                document.getElementById('stopPublishBtn').addEventListener('click', () => { stopRequested = true; });
+
+                // === ميزة الباقات والدفع عبر فودافون كاش ===
+                const PAYMENTS_KEY = 'nashr_plus_payments';
+                let selectedPlanName = 'Pro';
+                let selectedPlanPrice = 350;
+
+                const pricingModal = document.getElementById('pricingModal');
+                const vodafoneModal = document.getElementById('vodafoneModal');
+
+                document.getElementById('openPricingBtn').addEventListener('click', () => {
+                    pricingModal.classList.remove('hidden');
+                    pricingModal.classList.add('flex');
+                });
+                document.getElementById('closePricingModalBtn').addEventListener('click', () => {
+                    pricingModal.classList.add('hidden');
+                    pricingModal.classList.remove('flex');
+                });
+                document.getElementById('closeVfModalBtn').addEventListener('click', () => {
+                    vodafoneModal.classList.add('hidden');
+                    vodafoneModal.classList.remove('flex');
+                });
+
+                document.querySelectorAll('.select-plan-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        selectedPlanName = btn.dataset.plan;
+                        selectedPlanPrice = Number(btn.dataset.price);
+                        document.getElementById('vfSelectedPlanText').textContent = `الباقة: ${selectedPlanName} — ${selectedPlanPrice} جنيه`;
+                        pricingModal.classList.add('hidden');
+                        pricingModal.classList.remove('flex');
+                        vodafoneModal.classList.remove('hidden');
+                        vodafoneModal.classList.add('flex');
+                    });
+                });
+
+                document.getElementById('copyVfNumberBtn').addEventListener('click', () => {
+                    copyTextSafely('01041987177').then(() => {
+                        showToast('تم نسخ رقم فودافون كاش: 01041987177');
+                    });
+                });
+
+                document.getElementById('vodafonePaymentForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const senderPhone = document.getElementById('vfSenderPhone').value.trim();
+                    const refId = document.getElementById('vfRefId').value.trim();
+                    const notes = document.getElementById('vfNotes').value.trim();
+
+                    const paymentRecord = {
+                        id: Date.now(),
+                        plan: selectedPlanName,
+                        amount: selectedPlanPrice,
+                        currency: 'EGP',
+                        method: 'Vodafone Cash',
+                        receiverNumber: '01041987177',
+                        senderPhone,
+                        referenceId: refId,
+                        notes,
+                        userEmail: window.currentGoogleUser ? window.currentGoogleUser.email : 'غير مسجل بجوجل',
+                        userName: window.currentGoogleUser ? window.currentGoogleUser.displayName : 'زائر',
+                        status: 'قيد المراجعة',
+                        createdAt: new Date().toISOString()
+                    };
+
+                    try {
+                        const existing = JSON.parse(localStorage.getItem(PAYMENTS_KEY) || '[]');
+                        existing.unshift(paymentRecord);
+                        localStorage.setItem(PAYMENTS_KEY, JSON.stringify(existing));
+                    } catch (err) {
+                        console.error('Error saving payment:', err);
+                    }
+
+                    // إرسال إلى Firestore إذا كان متاحاً ومفعلاً
+                    if (typeof window.savePaymentToFirestore === 'function') {
+                        window.savePaymentToFirestore(paymentRecord);
+                    }
+
+                    // تحديث شارة الباقة في الهيدر إلى "قيد المراجعة"
+                    const planBadge = document.getElementById('userPlanBadge');
+                    if (planBadge) {
+                        planBadge.textContent = 'قيد المراجعة - سيتم التفعيل خلال دقائق';
+                        planBadge.className = 'text-[10px] font-bold text-amber-300';
+                    }
+
+                    e.target.reset();
+                    vodafoneModal.classList.add('hidden');
+                    vodafoneModal.classList.remove('flex');
+                    showToast('تم إرسال طلب الدفع بنجاح! قيد المراجعة وسيتم التفعيل خلال دقائق');
+                });
+            });
+        })();
+    </script>
+
+    <!-- Firebase Auth (Google Sign-In) & Firestore Integration -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCmDfjExtn4fErDb4Ar5BE_93A2woE3Qmo",
+            authDomain: "reda-emad-6fdf5.firebaseapp.com",
+            projectId: "reda-emad-6fdf5",
+            storageBucket: "reda-emad-6fdf5.firebasestorage.app",
+            messagingSenderId: "963818844767",
+            appId: "1:963818844767:web:976dfa033ca2661c8b61ea",
+            measurementId: "G-01FMVJWX6J"
+        };
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        let auth = null;
+        let db = null;
+        let analytics = null;
+
+        try {
+            const app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+            try {
+                analytics = getAnalytics(app);
+            } catch (analyticsErr) {
+                console.warn('Firebase Analytics skipped:', analyticsErr);
+            }
+        } catch (err) {
+            console.warn('Firebase initialization error:', err);
+        }
+
+        function updateUserUI(user) {
+            window.currentGoogleUser = user || null;
+            const signInBtn = document.getElementById('googleSignInHeaderBtn');
+            const profileBar = document.getElementById('userProfileBar');
+
+            if (user) {
+                signInBtn.classList.add('hidden');
+                profileBar.classList.remove('hidden');
+                profileBar.classList.add('flex');
+                document.getElementById('userNameLabel').textContent = user.displayName || user.email || 'مستخدم جوجل';
+                document.getElementById('userAvatarImg').src = user.photoURL || 'https://placehold.co/40x40/4f46e5/FFFFFF?text=G';
+            } else {
+                signInBtn.classList.remove('hidden');
+                profileBar.classList.add('hidden');
+                profileBar.classList.remove('flex');
+            }
+        }
+
+        if (auth) {
+            onAuthStateChanged(auth, (user) => updateUserUI(user));
+        }
+
+        window.savePaymentToFirestore = async (record) => {
+            if (!db) return;
+            try {
+                await addDoc(collection(db, 'payments'), record);
+            } catch (e) {
+                console.warn('Firestore payment write skipped:', e);
+            }
+        };
+
+        document.getElementById('googleSignInHeaderBtn').addEventListener('click', async () => {
+            if (!auth) return;
+            try {
+                const provider = new GoogleAuthProvider();
+                await signInWithPopup(auth, provider);
+            } catch (err) {
+                console.error('Google Sign-In error:', err);
+            }
+        });
+
+        document.getElementById('signOutBtn').addEventListener('click', async () => {
+            if (!auth) return;
+            try {
+                await signOut(auth);
+            } catch (err) {
+                console.error('Sign-out error:', err);
+            }
+        });
+    </script>
+</body>
+</html>
